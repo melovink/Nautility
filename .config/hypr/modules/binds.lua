@@ -9,7 +9,7 @@ hl.bind(mod .. " + F", hl.dsp.exec_cmd("zen-browser"))
 --------
 --Menu--
 --------
-hl.bind("ALT + SPACE", hl.dsp.exec_cmd("quickshell ipc -c spotlight call spotlightWindow toggle"))
+hl.bind("ALT + SPACE", hl.dsp.exec_cmd("quickshell ipc -c default call spotlightWindow toggle"))
 
 -----------------------
 --Window Manipulation--
@@ -122,8 +122,8 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("mpc toggle"))
 ------------------------------------
 --Miscelaneos gmn cara nulisnya jir--
 ------------------------------------
-hl.bind(mod .. " + W", hl.dsp.exec_cmd("quickshell ipc -c boring call bottomBar showWallpaper &"))
-hl.bind(mod .. " + G", hl.dsp.exec_cmd("qs ipc -c boring call bottomBar toggleGif &"))
+hl.bind(mod .. " + W", hl.dsp.exec_cmd("quickshell ipc -c default call bottomBar showWallpaper &"))
+hl.bind(mod .. " + G", hl.dsp.exec_cmd("qs ipc -c default call bottomBar toggleGif &"))
 -- Peek: hold left Super to expand the bar, release to collapse it.
 -- A `release` bind is registered correctly here but Hyprland never delivers the
 -- release edge for a modifier key, so it is not used. CInputState::isKeysymDown
@@ -131,16 +131,16 @@ hl.bind(mod .. " + G", hl.dsp.exec_cmd("qs ipc -c boring call bottomBar toggleGi
 -- timer watches the keysym instead. 40ms is well under a perceptible delay.
 local barHoldTimer = nil
 
-hl.bind("ALT + Escape", hl.dsp.exec_cmd("qs ipc -c boring call bottomBar toggleBar"))
+hl.bind("ALT + Escape", hl.dsp.exec_cmd("qs ipc -c default call bottomBar toggleBar"))
 
 -- hl.bind("SUPER_L", function()
---     hl.exec_cmd("qs ipc -c boring call bottomBar holdBar")
+--     hl.exec_cmd("qs ipc -c default call bottomBar holdBar")
 --     if barHoldTimer then
 --         barHoldTimer:set_enabled(false)
 --     end
 --     barHoldTimer = hl.timer(function()
 --         if not hl.is_key_down("Super_L") then
---             hl.exec_cmd("qs ipc -c boring call bottomBar unholdBar")
+--             hl.exec_cmd("qs ipc -c default call bottomBar unholdBar")
 --             barHoldTimer:set_enabled(false)
 --         end
 --     end, { timeout = 40, type = "repeat" })
