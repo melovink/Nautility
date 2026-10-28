@@ -4,7 +4,7 @@ local mod = "SUPER"
 -----------------
 hl.bind(mod .. " + Q", hl.dsp.exec_cmd("kitty"))
 --hl.bind(mod .. " + D", hl.dsp.exec_cmd("thunar"))
-hl.bind(mod .. " + F", hl.dsp.exec_cmd("zen-browser"))
+-- hl.bind(mod .. " + F", hl.dsp.exec_cmd("zen-browser"))
 
 --------
 --Menu--
@@ -55,6 +55,9 @@ for i = 1, 10 do
 	hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
+hl.bind(mod .. " + F", hl.dsp.focus({ workspace = "name:browser" }))
+hl.bind(mod .. " + SHIFT + F", hl.dsp.window.move({ workspace = "name:browser" }))
+
 hl.bind("SUPER + U", function()
 	if hl.get_workspace("special:minimized") then
 		hl.dispatch(hl.dsp.window.move({ workspace = hl.get_active_workspace(), window = "tag:minimized" }))
@@ -79,7 +82,7 @@ hl.bind(mod .. " + SHIFT + M", hl.dsp.exec_cmd("flameshot gui -p /home/melovink/
 --Lock and Panic--
 ------------------
 hl.bind(mod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock &"))
-hl.bind(mod .. " + O", hl.dsp.exec_cmd("./suspend.sh &"))
+hl.bind(mod .. " + O", hl.dsp.exec_cmd("./suspend.sh & hyprlock &"))
 
 ----------
 --Volume--
@@ -124,27 +127,8 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("mpc toggle"))
 ------------------------------------
 hl.bind(mod .. " + W", hl.dsp.exec_cmd("quickshell ipc -c default call bottomBar showWallpaper &"))
 hl.bind(mod .. " + G", hl.dsp.exec_cmd("qs ipc -c default call bottomBar toggleGif &"))
--- Peek: hold left Super to expand the bar, release to collapse it.
--- A `release` bind is registered correctly here but Hyprland never delivers the
--- release edge for a modifier key, so it is not used. CInputState::isKeysymDown
--- reads m_pressed, which does contain Super_L while it is held, so a short repeat
--- timer watches the keysym instead. 40ms is well under a perceptible delay.
-local barHoldTimer = nil
 
 hl.bind("ALT + Escape", hl.dsp.exec_cmd("qs ipc -c default call bottomBar toggleBar"))
-
--- hl.bind("SUPER_L", function()
---     hl.exec_cmd("qs ipc -c default call bottomBar holdBar")
---     if barHoldTimer then
---         barHoldTimer:set_enabled(false)
---     end
---     barHoldTimer = hl.timer(function()
---         if not hl.is_key_down("Super_L") then
---             hl.exec_cmd("qs ipc -c default call bottomBar unholdBar")
---             barHoldTimer:set_enabled(false)
---         end
---     end, { timeout = 40, type = "repeat" })
--- end)
 hl.bind(mod .. " + tab", hl.dsp.exec_cmd("/home/melovink/.config/hypr/scripts/touchpad_toggle.sh"))
 
 -----------
