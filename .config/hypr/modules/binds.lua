@@ -7,9 +7,12 @@ hl.bind(mod .. " + Q", hl.dsp.exec_cmd("kitty"))
 -- hl.bind(mod .. " + F", hl.dsp.exec_cmd("zen-browser"))
 
 --------
---Menu--
+--Quickshell--
 --------
 hl.bind("ALT + SPACE", hl.dsp.exec_cmd("quickshell ipc -c default call spotlightWindow toggle"))
+-- hl.bind("ALT + T", hl.dsp.exec_cmd("qs ipc -c default call topBar toggleControlPanel"))
+-- hl.bind("ALT + M", hl.dsp.exec_cmd("qs ipc -c default call topBar toggleMusic"))
+-- hl.bind("ALT + V", hl.dsp.exec_cmd("qs ipc -c default call topBar toggleVolume"))
 
 -----------------------
 --Window Manipulation--
@@ -55,8 +58,8 @@ for i = 1, 10 do
 	hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
-hl.bind(mod .. " + F", hl.dsp.focus({ workspace = "name:browser" }))
-hl.bind(mod .. " + SHIFT + F", hl.dsp.window.move({ workspace = "name:browser" }))
+hl.bind(mod .. " + tab", hl.dsp.focus({ workspace = "name:browser" }))
+hl.bind(mod .. " + SHIFT + tab", hl.dsp.window.move({ workspace = "name:browser" }))
 
 hl.bind("SUPER + U", function()
 	if hl.get_workspace("special:minimized") then
@@ -129,7 +132,7 @@ hl.bind(mod .. " + W", hl.dsp.exec_cmd("quickshell ipc -c default call bottomBar
 hl.bind(mod .. " + G", hl.dsp.exec_cmd("qs ipc -c default call bottomBar toggleGif &"))
 
 hl.bind("ALT + Escape", hl.dsp.exec_cmd("qs ipc -c default call bottomBar toggleBar"))
-hl.bind(mod .. " + tab", hl.dsp.exec_cmd("/home/melovink/.config/hypr/scripts/touchpad_toggle.sh"))
+hl.bind(mod .. " + T", hl.dsp.exec_cmd("/home/melovink/.config/hypr/scripts/touchpad_toggle.sh"))
 
 -----------
 --Battery--
