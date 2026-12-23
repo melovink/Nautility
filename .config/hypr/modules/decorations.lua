@@ -17,15 +17,17 @@ hl.config({
 		},
 	},
 	decoration = {
-		rounding = 0,
+		rounding = 20,
 		rounding_power = 3,
 		active_opacity = 1.00,
 		inactive_opacity = 1.00,
 		shadow = {
 			enabled = true,
-			range = 8,
-			render_power = 3,
-			color = 0xaa14110f,
+			range = 30,
+			render_power = 4,
+			color = 0xee1a1a1a,
+			offset = {0, 4},
+			scale = 1.9
 		},
 		blur = {
 			enabled = true,
